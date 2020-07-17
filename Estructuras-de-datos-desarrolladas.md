@@ -12,7 +12,7 @@ El método que permite obtener los datos recibe la posición y valida que sea un
 
 ### C#
 
-
+Consiste en una lista doblemente enlazada de tipo Object. Compuesta por nodos de mismo tipo Object. Consiste en una estructura capaz de almacenar nodos y sus referencias al nodo siguiente y al nodo anterior respectivamente, posee además una referencia a su nodo inical y final. Gracias a sus referencias permite recorrer la lista ya sea del inicio al final o viceversa, dispone de un contador de nodos que cumple su función como indicador del tamaño de cada lista que permite recorrerla de inicio a fin según se necesite y evitando que se sobrepase su tamaño. Posee un constructor sin parámetros que se encarga de inicializar los valores de la primer y del último elemento. Permite además verificar si la lista es vacía y obtener su tamaño actual basado en la cantidad de nodos que tenga en ese momento. Posee un único método para agregar elementos y este lo agrega al final de la lista en todos los casos, considera y realiza las validaciones en caso de que el primer elemento sea nulo o no, permite además obtener un nodo en con la posición de este en la lista. Provee un método para obtener un valor desde una posición el cual recorre la lista hasta la posición solicitada y retorna ese elemento.  Otra de las facilidades que brinda esta lista es la posibilidad de cambiar el dato de un nodo en una posición en específico además de dos métodos específicos para obtener el último o el primer nodo, así como dispone de un método que permite eliminar un nodo ingresando un valor entero que funciona como índice
 
 # node
 
