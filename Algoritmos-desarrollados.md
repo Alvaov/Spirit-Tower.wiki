@@ -59,7 +59,40 @@ El backtracking es el algoritmo implementado por los espectros para regresar a s
 
 # Cliente
 
+El cliente es construido en C# y forma parte directa del proyecto de Unity donde se desarrolla el aparto el jugador, la interfaz gráfica. El cliente se implementó con el protocolo denominado TCP, se eligió el IP local así como un puerto de `54100` para establecer la conexión con el servidor. Al iniciar se crea a sí mismo y se almacena en una instancia estática que permite llamar al cliente desde cualquier parte del código lo que facilita su manejo. A su vez debido a los requerimientos del proyecto cuenta con referencias al jugador y a los distintos enemigos que aparecen en los diferentes niveles con el fin de procurar una correcta administración de los mensajes recibidos por parte del servidor debido a que los enemigos cuentan con un ID único en su tipo que se utiliza para un control más preciso de qué acción debe realizar cada enemigo. De igual forma el cliente cuenta con una instancia única del socket TCP que será el encargado de enviar y recibir mensajes. 
+
+Una vez establecida la conexión con el servidor el cliente está preparado para enviar mensajes al servidor, dicha función recibe una cadena de caracteres que una vez entra en dicha función se codifica como una serie de bytes almacenado en un buffer de tipo `byte[]` y es este array el que es enviado al servidor. Posee una función cuya tarea es la de recibir mensajes de manera asincrónica donde de igual manera recibe un `byte[]` y lo codifica utilizando `UTF8` lo que resulta en un cadena de caracteres que se envía a una función encargada de interpretar cada mensaje y ejecutar su acción respectiva, todo esto dentro de un bloque
+
+`try{
+
+     //Codificación del mensaje
+
+     //Interpretación y ejecución del mensaje
+
+}
+
+catch{
+
+     //Error en el mensaje
+
+}`
+
+
+Para así conservar la integridad y correcto funcionamiento del cliente en caso de recibir un mensaje corrupto por parte del servidor. El mensaje recibido por el servidor utiliza la siguiente sintaxis
+
+`id:Sujeto:Acción:ParámetrosNecesarios`
+
+Done el id permite conocer a cuál objeto del tipo indicado en el sujeto se le debe realizar la acción indicada en el tercer apartado del mensaje, y como cuarto elemento se reciben los parámetros necesarios, ejemplo de esto sería si se tiene `0:Spectrum:Pathfinding:ruta` donde dicho mensaje se interpreta por el cliente como: Modifique la ruta del pathfinding al espectro que tenga un id igual a cero. De esta manera se llevan a cabo todas las funcionales asignadas al cliente.
 
 
 # Servidor
+
+Se compone de dos partes principales, Tcplistener y Server Unity en la implementación, dichos elementos poseen una relación de asociación donde la primera corresponde a la creación de un socket servidor del protocolo TCP donde se eligió el IP local así como un puerto de `54100` para realizar la conexión con el cliente, se asigna por lo tanto dichos parámetros así como una función encargada de interpretar los mensajes recibidos, esta función recibe el socket que deberá utilizar para enviar un mensaje de respuesta al cliente en caso de ser requerido, el puerto del cliente al cual deberá enviar el mensaje y el mensaje recibido por parte del socket servidor, una vez iniciada esta función se realiza un parsing del mensaje que permite obtener un `string[]` a partir del string recibido con la misma sintaxis utilizada en el cliente de 
+
+`id:Sujeto:Acción:ParámetrosNecesarios`
+
+En caso de recibir un mensaje con sintaxis incorrecta se finaliza la función lo que descarta el mensaje para así evitar una caída del servidor por causa de un mensaje corrupto. El servidor a su vez cuenta con funciones que permite parsear los parámetros recibidos a partir de separadores escogidos por los desarrolladores del código así como las respectivas conversiones de tipo que se necesiten para obtener el resultado deseado.
+
+
+
 
