@@ -20,6 +20,9 @@ Estructura de datos perteneciente a la lista enlazada, sobre el cual está const
 
 Esta estructura se encuentra presente tanto en C# como en C++ donde cumplen su misma función, con la diferencia que la lista de C++ utiliza punteros para todos su atributos y por razones de diseño del lenguaje la de C# utiliza objetos directamente, además que en C# los nodos poseen métodos que operan como una interface donde se permite una comunicación directa con estos mientras que en C++ carecen de métodos y solo pueden ser accesados únicamente por la lista ya que todos los métodos que los involucran son de encapsulamiento privado.
 
+# Node
+
+Estructura de datos creada en C# para ser utilizada de lado del cliente con la cual se logra dividir el mapa que ve el jugador en un grid de dos dimensiones que posteriormente se envía al servidor para que este contenga un espejo del mapa del jugador. Esta estructura de datos es utilizada por el script del grid. Contiene los atributos con la información que se requiere del lado del cliente, concretamente estos son un booleado de si es un obstáculo o no, su posición en el mundo tridimensional y su posición X y Y en un grid bidimensional. Posee un constructor que le permite asignar todos estos atributos apenas se cree el objeto y así poder cumplir correctamente con su función y permite así obtenerla información necesaria referente al grid en el cliente.
 
 # node_map
 
