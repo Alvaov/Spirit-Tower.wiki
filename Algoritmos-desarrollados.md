@@ -26,9 +26,41 @@ Dicha evaluación ocurre con la revisión de los vecinos del nodo actual, donde,
 
 # Bresenham
 
+Utilizado para....
+Recibe los puntos para las coordenadas de inicio y de final, con las cuales calcula una diferencia en X y una en Y con una inclinación apropiada para el caso. Se asigna un valor temporal de coordenadas `X Y` con valor donde `X` va a ser el inicio en `x` y `Y` va a ser el inicio en `y`. Se utilizan tres variables de la siguiente forma:
+
+`int avR = (2 * dY);`
+
+`int av = (avR - dX);`
+
+`int avI = (av - dX);`
+
+Respectivamente avR consiste en el avance en línea recta, av el avance de esa posición que debe efectuarse y avI es el avance inclinado, seguidamente se crea una variable que será la encargada de almacenar la ruta final que se solicitó. Una vez se les asigna el valor a estas variables se inicia un ciclo que se ejecuta mientras la posición X actual sea diferente al objetivo en X y la posición Y actual sea diferente al objetivo en Y. Dentro de este ciclo primeramente ocurre una validación donde si la posición que se está evalúa es un obstáculo retorna el mensaje que tenga hasta el momento. En caso de que esto no se cumpla se agrega la posición actual de forma`"X,Y;"` al resultado e inmediatamente se evalúa si `av`  es mayor o igual a cero, de cumplirse esta condición se incrementa la posición actual en `X` y `Y` y en la variable `av` con el valor de inclinación respectivo de esta manera
+
+`X = (X + IncXi);`
+
+`Y = (Y + IncYi);`
+
+`av = (av + avI);`
+
+Caso contrario se aumentan estos valores pero con su inclinación respectiva en línea recta de manera
+
+`X = (X + IncXr);`
+
+`Y = (Y + IncYr);`
+
+`av = (av + avR);`
+
+Al concluir este ciclo se agrega la posición final en sus dos coordenadas al mensaje resultante y se retorna dicho valor.
+
+
 # Backtracking
 
+
+
 # Cliente
+
+
 
 # Servidor
 
