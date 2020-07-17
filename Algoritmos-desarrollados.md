@@ -26,8 +26,7 @@ Dicha evaluación ocurre con la revisión de los vecinos del nodo actual, donde,
 
 # Bresenham
 
-Utilizado para....
-Recibe los puntos para las coordenadas de inicio y de final, con las cuales calcula una diferencia en X y una en Y con una inclinación apropiada para el caso. Se asigna un valor temporal de coordenadas `X Y` con valor donde `X` va a ser el inicio en `x` y `Y` va a ser el inicio en `y`. Se utilizan tres variables de la siguiente forma:
+Este algoritmo es el utilizado por los chuchus del juego con el propósito de encontrar un camino en línea recta hacia el jugador, tomando en cuenta que no deben atravesar paredes y nuevamente realiza los ajustes necesarios específicados arriba para convertir las posiciones del array de dos dimensiones al de una única dimensión, dicho algoritmo recibe los puntos para las coordenadas de inicio y de final, con las cuales calcula una diferencia en X y una en Y con una inclinación apropiada para el caso. Se asigna un valor temporal de coordenadas `X Y` con valor donde `X` va a ser el inicio en `x` y `Y` va a ser el inicio en `y`. Se utilizan tres variables de la siguiente forma:
 
 `int avR = (2 * dY);`
 
@@ -55,6 +54,7 @@ Al concluir este ciclo se agrega la posición final en sus dos coordenadas al me
 
 
 # Backtracking
+
 
 
 
