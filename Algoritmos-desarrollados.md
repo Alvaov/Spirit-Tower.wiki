@@ -55,8 +55,7 @@ Al concluir este ciclo se agrega la posición final en sus dos coordenadas al me
 
 # Backtracking
 
-
-
+El backtracking es el algoritmo implementado por los espectros para regresar a sus rutas de patrullaje una vez que el jugador haya ingresado a la zona segura. La lógica del backtracking implementada consiste en la creación de una instancia en el stack que se crea con un mapa sin obstáculos de tamaño 120x120 con el propósito de reducir la cantidad de iteraciones que deba realizar y así evitar un desborde del stack que termine por causar un error en el juego o en el servidor. El servidor envía un `send_route()`, que es el encargado de construir el mensaje que debe enviar el server y llama a una función llamada `backtrack()` que se encarga de reinicar el mapa utilizado en el backtracking para así evitar usar información residual de cálculos anteriores de backtracking, una vez limpio el mapa llama a una función llamada `find_shortest_path()` que opera de manera recursiva, donde su condición de parada es si la posición inicial es igual a la posición final, seguidamente ordena los nodos por medio del algoritmo quick sort que ordena los nodos de menor a mayor distancia
 
 # Cliente
 
