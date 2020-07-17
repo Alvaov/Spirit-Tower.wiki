@@ -8,15 +8,19 @@ Permite la eliminación de un nodo al recibir su referencia (puntero) y realiza 
 
 Brinda dos métodos de inserción, uno que permite elegir en qué posición se desea agregar y el otro que simplemente agrega al final. Su método de eliminar consiste en recibir la posición que se desea eliminar y crear un nodo temporal con la posición recibida para posteriormente enviar ese nodo a la función interna de esta estructura encargada de eleminar elementos.
 
-El método que permite obtener los datos recibe la posición y valida que sea una posición válida, caso contrario retorna nullptr, si es válido crea un nodo temporal donde revisa la lista hasta encontrar dicha posición y retorna los datos de ese nodo. Dicha estructura permite también funciones como swap, reescribir valores, imprimir los valores que contiene, verificar si una posición es el final de la lista y eliminarla por completo, método que realiza eliminando el nodo y la información uno a uno para evitar que ocurran errores de memory leaks
+El método que permite obtener los datos recibe la posición y valida que sea una posición válida, caso contrario retorna nullptr, si es válido crea un nodo temporal donde revisa la lista hasta encontrar dicha posición y retorna los datos de ese nodo. Dicha estructura permite también funciones como swap, reescribir valores, imprimir los valores que contiene, verificar si una posición es el final de la lista y eliminarla por completo, método que realiza eliminando el nodo y la información uno a uno para evitar que ocurran errores de memory leaks.
+
 ### C#
+
+
 
 # node
 
-Estructura de datos perteneciente a la lista enlazada
+Estructura de datos perteneciente a la lista enlazada, sobre el cual está construida. Contiene toda la información necesaria para un correcto funcionamiento de la lista. Concretamente posee una referencia a un nodo siguiente y un nodo anterior dando así la cualidad de doblemente enlazada. Como principal elemento posee un atributo denomidado data de tipo genérico T en C++ y tipo Object en C# que permite la instanciación de listas que contengan cualquier tipo u objeto válido para sus respectivos lenguajes, de esta forma se alcanza la implementación de una lista versátil capaz de solventar cualquier problema que requiera de esta estructura de datos.
 
-### C++
+Esta estructura se encuentra presente tanto en C# como en C++ donde cumplen su misma función, con la diferencia que la lista de C++ utiliza punteros para todos su atributos y por razones de diseño del lenguaje la de C# utiliza objetos directamente, además que en C# los nodos poseen métodos que operan como una interface donde se permite una comunicación directa con estos mientras que en C++ carecen de métodos y solo pueden ser accesados únicamente por la lista ya que todos los métodos que los involucran son de encapsulamiento privado.
 
-### C#
 
 # node_map
+
+Estructura de datos creada con el propósito de ser el elemento base para la representación del mapa por parte del servidor. Contiene atributos que permiten conocer la información necesaria para correcta operancia del servidor de cada nodo. Dicha información corresponde a conocer si es un obstáculo, si ya fue visitado, un costo local y un costo global (atributos utilizados en el cálculo de rutas), su posición en el mapa con las coordenadas de los ejes X y Y únicamente, siendo Y en 2D el reflejo del eje Z en el mundo 3D del cliente, posee una lista implementada por nosotros de vecinos. Posee un puntero del mismo tipo denominado parent que permite guardar el nodo desde el cual debe venir y que se utiliza para así poder guardar la ruta final al conseguir todos los parent del nodo requerido de forma iterativa.
