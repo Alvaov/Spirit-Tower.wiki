@@ -22,6 +22,28 @@ Dicha evaluación ocurre con la revisión de los vecinos del nodo actual, donde,
 
 # Algoritmos genéticos
 
+Para este algoritmo se decidió representar en el cromosoma, cuatro atributos de los espectros: vida, velocidad, rango de visión y la velocidad de persecución. El cromosoma tiene un espacio total en memoria de 4 bytes, es decir 1 byte para cada uno de los atributos del enemigo. Como 1 byte equivale a 8 bits, se calcula (2^8) y de esta manera, la representación significa que el atributo de cada individuo puede tener un valor de 0 a 256.
+
+Dicho cromosoma se representó como `uint8_t bitArray[4]` en la cual se guardan todos los siguientes atributos:
+ `int health`
+ `int speed`
+ `int vision_range`
+ `int follow_speed`
+
+Para construir la función de fitness se obtiene el valor asignado al atributo en el cromosoma, se calcula un valor normalizado (es decir con base 100) que se obtiene de `health/ max_value * 100` y eso para cada valor de atributo. Además se le asigna el peso porcentual que significa qué tan importante es ese atributo para el individuo, en este caso se tomó la decisión de que todos tendrían un 25%. 
+Luego el valor del fitness será 
+
+`fitness = health_normalized * health_weight + speed_normalized * speed_weight + vision_range_normalized * vision_range_weight + follow_speed_normalized * follow_speed_weight;`
+
+En la construcción de esta función se utilizó la herramienta excel para establecer los cálculos y verlo de una manera más organizada en un tabla, si un individuo tiene los valores máximos la función de fitness se vería de la siguiente manera:
+
+![](https://cdn.discordapp.com/attachments/722222282138714126/733907462595412049/fitness.PNG)
+
+El algoritmo, tiene un método que selecciona a los individuos cuyo fitness sea mayor a 70. 
+
+Para el método de mutación se obtiene un bit random de la cadena y en dicho bit se realiza la operación, de manera similar se crea el método de inversión, el cual difiere en que se obtiene una cadena de bits desde un bit random inicial hasta uno final que sea menor que el último bit de la cadena, y se aplica la operación.
+
+Se crea un método que realiza todos los procesos de reproducción, incluyendo cruce, mutación e inversión. Esta función recibe un individuo, crea un nuevo individuo _child_ y cuando es aplicado al individuo que se desea, combina los cromosomas de dicho individuo y el individuo recibido como parámetro por medio del operador _&&_, el valor heredado se asigna a _child_.
 
 
 # Bresenham
